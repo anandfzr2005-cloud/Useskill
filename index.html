@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UseSkill – Learn Earn Grow</title>
+
+<!-- ===== STYLE (CSS) ===== -->
+<style>
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f6fb}
+header{background:#1e40af;color:#fff;padding:15px}
+header h1{margin:0}
+nav a{color:#fff;margin-right:12px;text-decoration:none;font-weight:bold}
+section{padding:20px}
+.card{background:#fff;padding:15px;border-radius:8px;margin-bottom:15px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+input,textarea,button{width:100%;padding:10px;margin-top:8px}
+button{background:#1e40af;color:#fff;border:none;border-radius:5px;font-size:16px}
+.lock{color:red;font-weight:bold}
+.hidden{display:none}
+footer{text-align:center;padding:10px;color:#555}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>UseSkill</h1>
+  <p>Learn · Earn · Grow</p>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#add">Add Skill</a>
+    <a href="#work">Post Work</a>
+    <a href="#browse">Browse Leads</a>
+  </nav>
+</header>
+
+<!-- ===== HOME ===== -->
+<section id="home" class="card">
+  <h2>Welcome to UseSkill</h2>
+  <p>Safe platform to connect clients & skill providers.</p>
+</section>
+
+<!-- ===== ADD SKILL ===== -->
+<section id="add" class="card">
+  <h3>Add Your Skill (Provider)</h3>
+  <form name="providerForm" method="POST" data-netlify="true">
+    <input type="hidden" name="form-name" value="providerForm">
+    <input name="name" placeholder="Your Name" required>
+    <input name="phone" placeholder="WhatsApp Number" required>
+    <input name="city" placeholder="City" required>
+    <input name="skill" placeholder="Your Skill" required>
+    <textarea name="bio" placeholder="About your skill"></textarea>
+    <button type="submit">Submit Skill</button>
+  </form>
+</section>
+
+<!-- ===== POST WORK ===== -->
+<section id="work" class="card">
+  <h3>Post Work (Client)</h3>
+  <form name="leadForm" method="POST" data-netlify="true">
+    <input type="hidden" name="form-name" value="leadForm">
+    <input name="client_name" placeholder="Your Name" required>
+    <input name="client_phone" placeholder="Phone Number" required>
+    <input name="city" placeholder="City" required>
+    <input name="service" placeholder="Service Needed" required>
+    <textarea name="details" placeholder="Work Details"></textarea>
+    <button type="submit">Post Requirement</button>
+  </form>
+</section>
+
+<!-- ===== BROWSE LEADS ===== -->
+<section id="browse" class="card">
+  <h3>Available Work Leads</h3>
+
+  <div class="card">
+    <strong>Service:</strong> Home Tuition<br>
+    <strong>City:</strong> Delhi<br>
+    <strong>Details:</strong> Maths teacher needed<br><br>
+
+    <span class="lock">Client Contact: 🔒 LOCKED</span><br><br>
+    <button onclick="openBuy()">Buy Lead ₹20</button>
+  </div>
+</section>
+
+<!-- ===== BUY LEAD POPUP ===== -->
+<section id="buy" class="card hidden">
+  <h3>Buy Lead</h3>
+  <p>Pay ₹20 to UPI:</p>
+  <b>useskill@upi</b>
+
+  <form name="leadPurchase" method="POST" enctype="multipart/form-data" data-netlify="true">
+    <input type="hidden" name="form-name" value="leadPurchase">
+    <input name="provider_name" placeholder="Your Name" required>
+    <input name="provider_phone" placeholder="Your Phone" required>
+    <input type="file" name="payment_proof" required>
+    <button type="submit">Submit Payment Proof</button>
+  </form>
+</section>
+
+<!-- ===== ADMIN PANEL ===== -->
+<section id="admin" class="card hidden">
+  <h3>Admin Panel</h3>
+  <p>Check Netlify → Forms to:</p>
+  <ul>
+    <li>Verify Providers</li>
+    <li>See Client Leads</li>
+    <li>Check Payment Proof</li>
+    <li>Share Client Contact manually</li>
+  </ul>
+</section>
+
+<footer>
+  © UseSkill – Manual Paid Lead System (Safe)
+</footer>
+
+<!-- ===== SCRIPT (JS) ===== -->
+<script>
+function openBuy(){
+  document.getElementById("buy").classList.remove("hidden");
+}
+
+/* Admin access */
+if(location.hash==="#admin"){
+  let pin=prompt("Enter Admin PIN");
+  if(pin==="7788"){
+    document.getElementById("admin").classList.remove("hidden");
+  }else{
+    alert("Wrong PIN");
+  }
+}
+</script>
+
+</body>
+</html>
